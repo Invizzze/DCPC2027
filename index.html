@@ -347,9 +347,13 @@ function loadLogoFile(file){
     img.src=r.result; };
   r.readAsDataURL(file);
 }
-try{ const saved=localStorage.getItem("dcpc-logo");
-  if(saved){ const img=new Image(); img.onload=()=>{ logoImg=img;
-    setLogoStatus(true,localStorage.getItem("dcpc-logo-name")); }; img.src=saved; } }catch(e){}
+try{ const saved=localStorage.getItem("logo");
+  const img=new Image();
+  img.onload=()=>{ logoImg=img;
+    setLogoStatus(true, saved ? localStorage.getItem("dcpc-logo-name") : "оригинал DC PC"); };
+  img.onerror=()=>{};
+  img.src = saved || "23.png";
+}catch(e){}
 
 /* ---------- снег / боке / зерно ---------- */
 let flakes=[];
